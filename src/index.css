@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --color-orchid: #FAF7F2;
+  --color-orchid-light: #FDFBF7;
+  --color-champagne: #EFE4D2;
+  --color-champagne-deep: #E6D5B8;
+  --color-gold: #C5A059;
+  --color-gold-deep: #9A7B3E;
+  --color-gold-soft: #DFC48A;
+  --color-gold-pale: #EFE1C2;
+  --color-espresso: #2C241E;
+  --color-bronze: #6E6156;
+
+  --font-display: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --font-heading: "Cinzel", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Montserrat", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #2C241E;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #2C241E;
+    overflow-x: hidden;
+    min-height: 100svh;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: #E6D5B8;
+    color: #2C241E;
+  }
+}
+
+/* Subtle cotton letterpress paper texture */
+.paper-texture {
+  background-color: #FAF7F2;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, #FDFBF7 0%, #FAF7F2 60%, #F4ECE0 100%);
+}
+
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Silk curtain pleats */
+.curtain-fabric-left {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(154, 123, 62, 0.14) 0px,
+      rgba(253, 251, 247, 0.35) 26px,
+      rgba(230, 213, 184, 0.45) 56px,
+      rgba(197, 160, 89, 0.12) 86px,
+      rgba(250, 247, 242, 0.25) 114px
+    ),
+    linear-gradient(
+      115deg,
+      #EDE0CA 0%,
+      #F7EFE2 35%,
+      #E8D6B9 68%,
+      #F4EAD8 88%,
+      #E2CEA8 100%
+    );
+}
+
+.curtain-fabric-right {
+  background:
+    repeating-linear-gradient(
+      270deg,
+      rgba(154, 123, 62, 0.14) 0px,
+      rgba(253, 251, 247, 0.35) 26px,
+      rgba(230, 213, 184, 0.45) 56px,
+      rgba(197, 160, 89, 0.12) 86px,
+      rgba(250, 247, 242, 0.25) 114px
+    ),
+    linear-gradient(
+      245deg,
+      #EDE0CA 0%,
+      #F7EFE2 35%,
+      #E8D6B9 68%,
+      #F4EAD8 88%,
+      #E2CEA8 100%
+    );
+}
+
+/* Subtle damask watermark pattern for curtains */
+.curtain-damask {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none'%3E%3Cpath d='M48 12C54 24 66 36 84 48C66 60 54 72 48 84C42 72 30 60 12 48C30 36 42 24 48 12Z' stroke='%23C5A059' stroke-width='0.6' opacity='0.24'/%3E%3Ccircle cx='48' cy='48' r='8' stroke='%239A7B3E' stroke-width='0.5' opacity='0.2'/%3E%3Ccircle cx='48' cy='48' r='2' fill='%23C5A059' opacity='0.2'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Metallic antique gold gradient text */
+.gold-text {
+  background: linear-gradient(
+    135deg,
+    #8A6C31 0%,
+    #C5A059 30%,
+    #D9BA7B 50%,
+    #A98642 75%,
+    #8A6C31 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Antique gold button hover sheen */
+.gold-button {
+  background: linear-gradient(
+    120deg,
+    #9A7B3E 0%,
+    #C5A059 42%,
+    #DFC48A 55%,
+    #B68F48 72%,
+    #9A7B3E 100%
+  );
+  background-size: 220% auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-position 0.7s ease;
+}
+
+.gold-button:hover {
+  background-position: right center;
+  box-shadow: 0 10px 28px -8px rgba(154, 123, 62, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-button {
+    transition: none;
+  }
+}
+
+/* Subtle warm vintage filter on embedded map */
+.vintage-map {
+  filter: sepia(18%) contrast(95%);
+  transition: filter 0.5s ease;
+}
+
+.vintage-map-wrap:hover .vintage-map {
+  filter: sepia(4%) contrast(100%);
+}
+
+/* Refined royal italic ampersand */
+.royal-ampersand {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  color: #9A7B3E;
+  line-height: 1;
+}
+
+/* Delicate tapered antique gold divider lines */
+.tapered-line-left {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.25) 35%, #C5A059 100%);
+}
+
+.tapered-line-right {
+  height: 1px;
+  background: linear-gradient(270deg, transparent 0%, rgba(197, 160, 89, 0.25) 35%, #C5A059 100%);
+}
+
+/* Subtle slow rotation for mandala watermark */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mandala-spin {
+  animation: slowSpin 140s linear infinite;
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.audio-pulse-ring {
+  animation: gentlePulse 2.8s ease-out infinite;
+}
